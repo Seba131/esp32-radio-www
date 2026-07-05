@@ -31,7 +31,6 @@
         <a href="#install" data-i18n="nav.install">Instalacja</a>
         <a href="#videos" data-i18n="nav.videos">Filmy</a>
         <a href="#gallery" data-i18n="nav.gallery">Galeria</a>
-        <a href="#downloads" data-i18n="nav.downloads">Pliki</a>
         <a href="#hardware" data-i18n="nav.hardware">Sprzęt</a>
       </nav>
       <div class="lang-switch" role="group" aria-label="Language">
@@ -235,58 +234,8 @@
     </div>
   </section>
 
-  <!-- ===== POBIERANIE ===== -->
-  <section class="section section-alt" id="downloads">
-    <div class="container">
-      <p class="section-tag reveal" data-i18n="dl.tag">// pliki do pobrania</p>
-      <h2 class="section-title reveal" data-i18n="dl.title">Firmware do pobrania</h2>
-      <p class="section-sub reveal" data-i18n-html="dl.sub">Najprościej? Użyj <a href="https://seba131.github.io/esp32-radio-installer/" target="_blank" rel="noopener">instalatora WWW</a>. Wolisz ręcznie przez esptool? Poniżej komplet plików aktualnej wersji.</p>
-
-      <div class="dl-version reveal">
-        <span class="dl-badge">v1.0.3</span>
-        <span data-i18n="dl.date">wydanie: 05.07.2026</span>
-      </div>
-
-      <div class="table-wrap reveal">
-        <table class="dl-table">
-          <thead>
-            <tr><th data-i18n="dl.thFile">Plik</th><th data-i18n="dl.thOffset">Adres (offset)</th><th data-i18n="dl.thDesc">Opis</th><th></th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>bootloader.bin</code></td><td><code>0x0</code></td><td data-i18n="dl.f1">Bootloader — kod startowy układu</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/bootloader.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
-            <tr><td><code>partitions.bin</code></td><td><code>0x8000</code></td><td data-i18n="dl.f2">Tablica partycji pamięci Flash</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/partitions.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
-            <tr><td><code>boot_app0.bin</code></td><td><code>0xE000</code></td><td data-i18n="dl.f3">Wybór aktywnej aplikacji (OTA)</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/boot_app0.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
-            <tr><td><code>firmware.bin</code></td><td><code>0x10000</code></td><td data-i18n="dl.f4">Główna aplikacja radia</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/firmware.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
-            <tr><td><code>littlefs.bin</code></td><td><code>0xC90000</code></td><td data-i18n="dl.f5">System plików (strona WWW radia)</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/littlefs.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
-            <tr><td><code>manifest.json</code></td><td>—</td><td data-i18n="dl.f6">Manifest instalatora (ESP Web Tools)</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/manifest.json" download data-i18n="dl.get">Pobierz</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <details class="esptool-box reveal">
-        <summary data-i18n="dl.esptoolTitle">🛠️ Wgrywanie ręczne przez esptool (dla zaawansowanych)</summary>
-        <pre><code>esptool.py --chip esp32s3 --baud 921600 write_flash \
-  0x0      bootloader.bin \
-  0x8000   partitions.bin \
-  0xE000   boot_app0.bin \
-  0x10000  firmware.bin \
-  0xC90000 littlefs.bin</code></pre>
-      </details>
-
-      <div class="changelog reveal">
-        <h3 data-i18n="dl.chTitle">Historia zmian</h3>
-        <ul>
-          <li><b>v1.0.3</b> <span data-i18n="dl.ch3">— język francuski, format 12-godzinny zegara</span></li>
-          <li><b>v1.0.2</b> <span data-i18n="dl.ch2">— wybór strefy czasowej</span></li>
-          <li><b>v1.0.1</b> <span data-i18n="dl.ch1">— obsługa wyświetlacza ILI9341</span></li>
-          <li><b>v1.0.0</b> <span data-i18n="dl.ch0">— pierwsze wydanie: streaming audio przez WiFi</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== SPRZĘT ===== -->
-  <section class="section" id="hardware">
+  <section class="section section-alt" id="hardware">
     <div class="container">
       <p class="section-tag reveal" data-i18n="hw.tag">// co w środku</p>
       <h2 class="section-title reveal" data-i18n="hw.title">Sprzęt, który wystarczy</h2>
@@ -326,7 +275,7 @@
         <h4 data-i18n="footer.project">Projekt</h4>
         <a href="#features" data-i18n="nav.features">Funkcje</a>
         <a href="#gallery" data-i18n="nav.gallery">Galeria</a>
-        <a href="#downloads" data-i18n="nav.downloads">Pliki</a>
+        <a href="#install" data-i18n="nav.install">Instalacja</a>
       </div>
     </div>
     <div class="footer-bottom">
