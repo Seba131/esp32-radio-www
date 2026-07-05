@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Radio ESP32 — Radio internetowe na ESP32-S3 N16R8</title>
+  <meta name="description" content="Zbuduj własne radio internetowe na ESP32-S3 N16R8. Bez programowania, wgranie przez przeglądarkę w 1 klik. Panel WWW, pilot IR, wyświetlacze OLED i kolorowe.">
+  <meta property="og:title" content="E-Radio ESP32 — Radio internetowe na ESP32-S3 N16R8">
+  <meta property="og:description" content="Własne radio internetowe bez programowania. Wgranie przez przeglądarkę w 1 klik!">
+  <meta property="og:image" content="assets/img/hero-thumb.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAWIGACJA ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-icon">📻</span>
+        <span class="logo-text">E-Radio <b>ESP32</b></span>
+        <span class="logo-dot"></span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#features" data-i18n="nav.features">Funkcje</a>
+        <a href="#install" data-i18n="nav.install">Instalacja</a>
+        <a href="#videos" data-i18n="nav.videos">Filmy</a>
+        <a href="#gallery" data-i18n="nav.gallery">Galeria</a>
+        <a href="#downloads" data-i18n="nav.downloads">Pliki</a>
+        <a href="#hardware" data-i18n="nav.hardware">Sprzęt</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang="pl" class="active">PL</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="fr">FR</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <canvas id="particles"></canvas>
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.badge">ESP32-S3 N16R8 • Projekt Open Source</span>
+        </span>
+        <h1 class="reveal" data-i18n-html="hero.title">Zbuduj własne <span class="grad">radio internetowe</span></h1>
+        <p class="hero-typing reveal"><span id="typing"></span><span class="cursor">|</span></p>
+        <p class="hero-sub reveal" data-i18n="hero.sub">
+          Tysiące stacji z całego świata na wyciągnięcie ręki. Wgrywasz oprogramowanie
+          przez przeglądarkę jednym kliknięciem — bez programowania, bez instalowania
+          czegokolwiek. Wystarczy komputer i moduł ESP32-S3.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="https://seba131.github.io/esp32-radio-installer/" target="_blank" rel="noopener" class="btn btn-primary">
+            <span class="btn-icon">🚀</span> <span data-i18n="hero.ctaInstall">Zainstaluj przez przeglądarkę</span>
+          </a>
+          <a href="#videos" class="btn btn-ghost">
+            <span class="btn-icon">▶</span> <span data-i18n="hero.ctaVideo">Zobacz jak to działa</span>
+          </a>
+        </div>
+        <div class="hero-stats reveal">
+          <div class="stat"><span class="stat-num" data-count="1">1</span><span class="stat-label" data-i18n="hero.stat1">klik — instalacja</span></div>
+          <div class="stat"><span class="stat-num" data-count="5">5</span><span class="stat-label" data-i18n="hero.stat2">minut do muzyki</span></div>
+          <div class="stat"><span class="stat-num" data-count="99">99</span><span class="stat-label" data-i18n="hero.stat3">slotów na stacje</span></div>
+          <div class="stat"><span class="stat-num" data-count="0">0</span><span class="stat-label" data-i18n="hero.stat4">programowania</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <img src="assets/img/hero-thumb.jpg" alt="Radio internetowe ESP32-S3 z kolorowym ekranem" class="hero-img">
+      </div>
+    </div>
+    <a href="#features" class="scroll-hint" aria-label="Przewiń niżej">⌄</a>
+  </section>
+
+  <!-- ===== FUNKCJE ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <p class="section-tag reveal" data-i18n="features.tag">// funkcje</p>
+      <h2 class="section-title reveal" data-i18n="features.title">Dlaczego pokochasz to radio?</h2>
+      <p class="section-sub reveal" data-i18n="features.sub">Wszystko czego potrzebujesz, w jednym małym module — a konfiguracja jest prostsza niż ustawienie budzika.</p>
+      <div class="cards-grid">
+        <article class="card reveal">
+          <div class="card-icon">⚡</div>
+          <h3 data-i18n="features.f1t">Instalacja w 1 klik</h3>
+          <p data-i18n="features.f1d">Otwierasz stronę, podłączasz płytkę przez USB, klikasz „Zainstaluj". Web Serial robi całą resztę — zero Arduino IDE, zero sterowników, zero stresu.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🌐</div>
+          <h3 data-i18n="features.f2t">Panel WWW do wszystkiego</h3>
+          <p data-i18n="features.f2d">WiFi, stacje radiowe, wyświetlacz, pilot, dioda RGB — wszystko konfigurujesz z przeglądarki na telefonie lub komputerze. Bez żadnej aplikacji.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🎧</div>
+          <h3 data-i18n="features.f3t">Dźwięk klasy Hi-Fi</h3>
+          <p data-i18n="features.f3d">Przetwornik DAC PCM5102 przez I2S daje krystalicznie czyste brzmienie. Podłączysz go do wzmacniacza, wieży stereo albo aktywnych głośników.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🖥️</div>
+          <h3 data-i18n="features.f4t">Ekrany do wyboru</h3>
+          <p data-i18n="features.f4d">OLED SSD1309 / SH1106 albo kolorowy wyświetlacz SPI ILI9341. Na ekranie: stacja, utwór, zegar, siła WiFi, bitrate i analizator widma.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">🎛️</div>
+          <h3 data-i18n="features.f5t">Pilot, enkoder, RGB</h3>
+          <p data-i18n="features.f5d">Steruj pilotem IR (NEC 38 kHz), pokrętłem enkodera lub przez WWW. Dioda WS2812 świeci w rytm Twojego nastroju — z efektem tęczy włącznie.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">💾</div>
+          <h3 data-i18n="features.f6t">Moc ESP32-S3 N16R8</h3>
+          <p data-i18n="features.f6d">16 MB Flash i 8 MB PSRAM — zapas pamięci na płynne buforowanie strumieni MP3/AAC i przyszłe aktualizacje z nowymi bajerami.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JAK TO DZIAŁA ===== -->
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <p class="section-tag reveal" data-i18n="how.tag">// jak to działa</p>
+      <h2 class="section-title reveal" data-i18n="how.title">Od pudełka do muzyki w 3 krokach</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3 data-i18n="how.s1t">Podłącz USB</h3>
+          <p data-i18n="how.s1d">Podłącz moduł ESP32-S3 kablem USB do komputera. Użyj portu oznaczonego UART — i to cała „elektronika", której potrzebujesz na start.</p>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h3 data-i18n="how.s2t">Kliknij „Zainstaluj"</h3>
+          <p data-i18n="how.s2d">Otwórz instalator w Chrome lub Edge, wybierz port COM i patrz jak firmware wgrywa się sam. Całość trwa niecałe 2 minuty.</p>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h3 data-i18n="how.s3t">Połącz z WiFi i słuchaj</h3>
+          <p data-i18n="how.s3d">Radio wystawia własną sieć konfiguracyjną. Wpisujesz hasło do domowego WiFi, dodajesz ulubione stacje i… gra muzyka! 🎶</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSTALATOR ===== -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="install-panel reveal">
+        <div class="install-content">
+          <p class="section-tag" data-i18n="install.tag">// web flasher</p>
+          <h2 data-i18n="install.title">Wgraj oprogramowanie teraz</h2>
+          <p data-i18n="install.desc">Instalator działa w całości w przeglądarce dzięki Web Serial. Twoje dane nigdzie nie wychodzą — firmware trafia prosto z GitHuba na Twoją płytkę.</p>
+          <ul class="check-list">
+            <li data-i18n="install.li1">Bez rejestracji i bez instalowania programów</li>
+            <li data-i18n="install.li2">Automatyczny dobór wszystkich plików firmware</li>
+            <li data-i18n="install.li3">Wbudowana konsola szeregowa do podglądu logów</li>
+          </ul>
+          <a href="https://seba131.github.io/esp32-radio-installer/" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            <span class="btn-icon">⚡</span> <span data-i18n="install.cta">Otwórz instalator</span>
+          </a>
+          <p class="install-note" data-i18n-html="install.note">Wymagana przeglądarka <b>Chrome</b> lub <b>Edge</b> (Firefox i Safari nie obsługują Web Serial).</p>
+        </div>
+        <div class="install-terminal" aria-hidden="true">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>esp32-s3 — flash</em></div>
+          <pre class="terminal-body"><code>&gt; Connecting to ESP32-S3...
+&gt; Chip: ESP32-S3 (N16R8)
+&gt; Flash: 16MB  PSRAM: 8MB
+&gt; Writing bootloader.bin   [████████] 100%
+&gt; Writing partitions.bin   [████████] 100%
+&gt; Writing firmware.bin     [████████] 100%
+&gt; Writing littlefs.bin     [████████] 100%
+<span class="t-ok">&gt; ✔ Done! Rebooting...</span>
+<span class="t-radio">&gt; 📻 E-Radio started — 192.168.1.161</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FILMY ===== -->
+  <section class="section section-alt" id="videos">
+    <div class="container">
+      <p class="section-tag reveal" data-i18n="videos.tag">// zobacz na żywo</p>
+      <h2 class="section-title reveal" data-i18n="videos.title">Filmy z projektu</h2>
+      <p class="section-sub reveal" data-i18n="videos.sub">Obejrzyj, jak radio powstaje od zera i jak stara wieża Daewoo dostała drugie życie.</p>
+      <div class="videos-grid">
+        <article class="video-card reveal">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/5PVop159DK0" title="Radio Internetowe na ESP32-S3 w 5 minut" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="videos.v1t">📻 Radio internetowe w 5 minut — od zera!</h3>
+            <p data-i18n="videos.v1d">Kompletny poradnik krok po kroku: wgranie oprogramowania przez przeglądarkę, konfiguracja WiFi bez żadnej aplikacji, dodawanie ulubionych stacji i pierwszy test dźwięku. Każdy da radę!</p>
+          </div>
+        </article>
+        <article class="video-card reveal">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/LqdZ1_Y6ivk" title="Wieża Daewoo z radiem internetowym" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="video-info">
+            <h3 data-i18n="videos.v2t">📼 Wieża Daewoo z lat 90. dostaje drugie życie</h3>
+            <p data-i18n="videos.v2d">Zamiast mechanizmu kasety — wyświetlacz OLED, a sercem układu ESP32. Klasyczny sprzęt audio odbiera teraz krystalicznie czyste radio z internetu przez WiFi. Retro spotyka nowoczesność!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERIA ===== -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <p class="section-tag reveal" data-i18n="gallery.tag">// galeria</p>
+      <h2 class="section-title reveal" data-i18n="gallery.title">Projekt w obiektywie</h2>
+      <p class="section-sub reveal" data-i18n="gallery.sub">Kliknij zdjęcie, aby powiększyć.</p>
+      <div class="gallery-grid">
+        <figure class="g-item reveal" data-cap-key="gallery.c1"><img src="assets/img/daewoo-inside.jpg" loading="lazy" alt="Wnętrze wieży Daewoo z modułem ESP32"><figcaption data-i18n="gallery.c1">Wnętrze wieży Daewoo — ESP32 na płytce uniwersalnej</figcaption></figure>
+        <figure class="g-item reveal" data-cap-key="gallery.c2"><img src="assets/img/aiva-display.jpg" loading="lazy" alt="Wyświetlacz OLED w wieży AIWA pokazujący stację radiową"><figcaption data-i18n="gallery.c2">OLED w kieszeni magnetofonu — RMF Classic Rock w akcji</figcaption></figure>
+        <figure class="g-item reveal" data-cap-key="gallery.c3"><img src="assets/img/daewoo-2.jpg" loading="lazy" alt="Wieża Daewoo po modyfikacji"><figcaption data-i18n="gallery.c3">Wieża Daewoo po przeróbce — z zewnątrz klasyk, w środku IoT</figcaption></figure>
+        <figure class="g-item reveal" data-cap-key="gallery.c4"><img src="assets/img/webui-4.jpg" loading="lazy" alt="Panel WWW radia — lista stacji"><figcaption data-i18n="gallery.c4">Panel WWW — zarządzanie stacjami radiowymi (do 99!)</figcaption></figure>
+        <figure class="g-item reveal" data-cap-key="gallery.c5"><img src="assets/img/webui-1.jpg" loading="lazy" alt="Panel WWW radia — konfiguracja diody RGB"><figcaption data-i18n="gallery.c5">Konfiguracja diody RGB WS2812 z poziomu przeglądarki</figcaption></figure>
+        <figure class="g-item reveal" data-cap-key="gallery.c6"><img src="assets/img/build-1.jpg" loading="lazy" alt="Montaż układu radia na płytce"><figcaption data-i18n="gallery.c6">Montaż układu — ESP32-S3 i przetwornik PCM5102</figcaption></figure>
+        <figure class="g-item reveal" data-cap-key="gallery.c7"><img src="assets/img/aiva-2.jpg" loading="lazy" alt="Wieża AIWA z radiem internetowym"><figcaption data-i18n="gallery.c7">Wieża AIWA — kolejny klasyk podłączony do internetu</figcaption></figure>
+        <figure class="g-item reveal" data-cap-key="gallery.c8"><img src="assets/img/esp32-exploded.jpg" loading="lazy" alt="Schemat poglądowy modułu ESP32-S3"><figcaption data-i18n="gallery.c8">ESP32-S3 N16R8 — serce całego projektu</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POBIERANIE ===== -->
+  <section class="section section-alt" id="downloads">
+    <div class="container">
+      <p class="section-tag reveal" data-i18n="dl.tag">// pliki do pobrania</p>
+      <h2 class="section-title reveal" data-i18n="dl.title">Firmware do pobrania</h2>
+      <p class="section-sub reveal" data-i18n-html="dl.sub">Najprościej? Użyj <a href="https://seba131.github.io/esp32-radio-installer/" target="_blank" rel="noopener">instalatora WWW</a>. Wolisz ręcznie przez esptool? Poniżej komplet plików aktualnej wersji.</p>
+
+      <div class="dl-version reveal">
+        <span class="dl-badge">v1.0.3</span>
+        <span data-i18n="dl.date">wydanie: 05.07.2026</span>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="dl-table">
+          <thead>
+            <tr><th data-i18n="dl.thFile">Plik</th><th data-i18n="dl.thOffset">Adres (offset)</th><th data-i18n="dl.thDesc">Opis</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>bootloader.bin</code></td><td><code>0x0</code></td><td data-i18n="dl.f1">Bootloader — kod startowy układu</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/bootloader.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
+            <tr><td><code>partitions.bin</code></td><td><code>0x8000</code></td><td data-i18n="dl.f2">Tablica partycji pamięci Flash</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/partitions.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
+            <tr><td><code>boot_app0.bin</code></td><td><code>0xE000</code></td><td data-i18n="dl.f3">Wybór aktywnej aplikacji (OTA)</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/boot_app0.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
+            <tr><td><code>firmware.bin</code></td><td><code>0x10000</code></td><td data-i18n="dl.f4">Główna aplikacja radia</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/firmware.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
+            <tr><td><code>littlefs.bin</code></td><td><code>0xC90000</code></td><td data-i18n="dl.f5">System plików (strona WWW radia)</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/littlefs.bin" download data-i18n="dl.get">Pobierz</a></td></tr>
+            <tr><td><code>manifest.json</code></td><td>—</td><td data-i18n="dl.f6">Manifest instalatora (ESP Web Tools)</td><td><a class="dl-btn" href="https://seba131.github.io/esp32-radio-installer/manifest.json" download data-i18n="dl.get">Pobierz</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="esptool-box reveal">
+        <summary data-i18n="dl.esptoolTitle">🛠️ Wgrywanie ręczne przez esptool (dla zaawansowanych)</summary>
+        <pre><code>esptool.py --chip esp32s3 --baud 921600 write_flash \
+  0x0      bootloader.bin \
+  0x8000   partitions.bin \
+  0xE000   boot_app0.bin \
+  0x10000  firmware.bin \
+  0xC90000 littlefs.bin</code></pre>
+      </details>
+
+      <div class="changelog reveal">
+        <h3 data-i18n="dl.chTitle">Historia zmian</h3>
+        <ul>
+          <li><b>v1.0.3</b> <span data-i18n="dl.ch3">— język francuski, format 12-godzinny zegara</span></li>
+          <li><b>v1.0.2</b> <span data-i18n="dl.ch2">— wybór strefy czasowej</span></li>
+          <li><b>v1.0.1</b> <span data-i18n="dl.ch1">— obsługa wyświetlacza ILI9341</span></li>
+          <li><b>v1.0.0</b> <span data-i18n="dl.ch0">— pierwsze wydanie: streaming audio przez WiFi</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPRZĘT ===== -->
+  <section class="section" id="hardware">
+    <div class="container">
+      <p class="section-tag reveal" data-i18n="hw.tag">// co w środku</p>
+      <h2 class="section-title reveal" data-i18n="hw.title">Sprzęt, który wystarczy</h2>
+      <p class="section-sub reveal" data-i18n="hw.sub">Kilka tanich, łatwo dostępnych modułów — całość zmieści się w budżecie jednej pizzy z dowozem.</p>
+      <div class="hw-grid">
+        <div class="hw-item reveal"><span class="hw-icon">🧠</span><div><h4>ESP32-S3 N16R8</h4><p data-i18n="hw.h1">Dwurdzeniowy mikrokontroler z WiFi — 16 MB Flash, 8 MB PSRAM. Obsługuje streaming i stronę WWW jednocześnie.</p></div></div>
+        <div class="hw-item reveal"><span class="hw-icon">🔊</span><div><h4>DAC PCM5102</h4><p data-i18n="hw.h2">Przetwornik cyfrowo-analogowy I2S — świetna jakość dźwięku, wyjście prosto do wzmacniacza lub głośników.</p></div></div>
+        <div class="hw-item reveal"><span class="hw-icon">🖥️</span><div><h4>OLED / ILI9341</h4><p data-i18n="hw.h3">SSD1309 lub SH1106 (mono OLED) albo kolorowy ILI9341 SPI — nazwa stacji, utwór, zegar i widmo audio.</p></div></div>
+        <div class="hw-item reveal"><span class="hw-icon">🎛️</span><div><h4 data-i18n="hw.h4t">Enkoder obrotowy</h4><p data-i18n="hw.h4">Głośność, zmiana stacji i menu jednym pokrętłem — klik, obrót, gotowe.</p></div></div>
+        <div class="hw-item reveal"><span class="hw-icon">📡</span><div><h4 data-i18n="hw.h5t">Odbiornik IR 38 kHz</h4><p data-i18n="hw.h5">Steruj z kanapy dowolnym pilotem NEC. Kody klawiszy przypisujesz w panelu WWW.</p></div></div>
+        <div class="hw-item reveal"><span class="hw-icon">💡</span><div><h4>WS2812 RGB</h4><p data-i18n="hw.h6">Adresowalna dioda LED — status, kolory, efekt tęczy. Jasność i tryb ustawisz z przeglądarki.</p></div></div>
+      </div>
+      <div class="forum-cta reveal">
+        <p data-i18n="hw.forumText">Masz pytania techniczne? Chcesz pochwalić się swoją konstrukcją albo podejrzeć schematy?</p>
+        <a href="https://www.elektroda.pl/rtvforum/topic4176357.html" target="_blank" rel="noopener" class="btn btn-ghost">
+          <span class="btn-icon">💬</span> <span data-i18n="hw.forumBtn">Dołącz do dyskusji na Elektroda.pl</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STOPKA ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <a href="#top" class="logo"><span class="logo-icon">📻</span> <span class="logo-text">E-Radio <b>ESP32</b></span></a>
+        <p data-i18n="footer.tagline">Radio internetowe DIY na ESP32-S3 N16R8. Zero programowania, sto procent frajdy.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.links">Linki</h4>
+        <a href="https://seba131.github.io/esp32-radio-installer/" target="_blank" rel="noopener" data-i18n="footer.l1">Instalator WWW</a>
+        <a href="https://www.youtube.com/watch?v=5PVop159DK0" target="_blank" rel="noopener" data-i18n="footer.l2">Film: radio w 5 minut</a>
+        <a href="https://www.youtube.com/watch?v=LqdZ1_Y6ivk" target="_blank" rel="noopener" data-i18n="footer.l3">Film: wieża Daewoo</a>
+        <a href="https://www.elektroda.pl/rtvforum/topic4176357.html" target="_blank" rel="noopener" data-i18n="footer.l4">Forum Elektroda.pl</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.project">Projekt</h4>
+        <a href="#features" data-i18n="nav.features">Funkcje</a>
+        <a href="#gallery" data-i18n="nav.gallery">Galeria</a>
+        <a href="#downloads" data-i18n="nav.downloads">Pliki</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 E-Radio ESP32 · <span data-i18n="footer.made">Zrobione z ❤️ i cyną lutowniczą</span></p>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Do góry">↑</button>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Zamknij">✕</button>
+    <button class="lb-prev" aria-label="Poprzednie">‹</button>
+    <img src="" alt="">
+    <button class="lb-next" aria-label="Następne">›</button>
+    <p class="lb-caption"></p>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
